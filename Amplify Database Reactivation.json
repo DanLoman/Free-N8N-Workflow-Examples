@@ -1,0 +1,1401 @@
+{
+  "name": "Amplify Database Reactivation",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1AxCQk9Gz7Y0GX72gLlcp4DhueKaKWMcFVN12NI3aXJI/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TEST_CONTACTS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AxCQk9Gz7Y0GX72gLlcp4DhueKaKWMcFVN12NI3aXJI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "call_status": "called",
+            "recordID": "={{ $('Google Sheets Trigger').item.json.recordID }}"
+          },
+          "matchingColumns": [
+            "recordID"
+          ],
+          "schema": [
+            {
+              "id": "firstName",
+              "displayName": "firstName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lastName",
+              "displayName": "lastName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "month",
+              "displayName": "month",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contactOwner",
+              "displayName": "contactOwner",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "customerNumber",
+              "displayName": "customerNumber",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "recordID",
+              "displayName": "recordID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "call_status",
+              "displayName": "call_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2128,
+        240
+      ],
+      "id": "9c3881b2-f0eb-4af5-ac65-429338619ea9",
+      "name": "Update lead's status"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fc13e9a8-8669-4d00-8941-a0750dcd3010",
+              "leftValue": "={{ $json.call_status }}",
+              "rightValue": "not_called",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "b885b363-8e70-4369-8753-e49edd113743",
+              "leftValue": "={{ $json.customerNumber }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "2e7105dc-3bab-40e3-af5a-6a90e8c2d4e9",
+              "leftValue": "={{ $json.recordID }}",
+              "rightValue": "={{ $json.recordID }}",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        464,
+        224
+      ],
+      "id": "a2d8524e-49aa-4ea4-b448-610f2c32aad3",
+      "name": "Filter"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "33da9286-f2c4-4e79-a0fe-c52a1e50680f",
+      "name": "When clicking ‘Test workflow’",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1AxCQk9Gz7Y0GX72gLlcp4DhueKaKWMcFVN12NI3aXJI/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TEST_CONTACTS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AxCQk9Gz7Y0GX72gLlcp4DhueKaKWMcFVN12NI3aXJI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        288
+      ],
+      "id": "701766e9-149c-41b5-b37e-813d70b10231",
+      "name": "Google Sheets Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1AxCQk9Gz7Y0GX72gLlcp4DhueKaKWMcFVN12NI3aXJI/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TEST_CONTACTS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AxCQk9Gz7Y0GX72gLlcp4DhueKaKWMcFVN12NI3aXJI/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "call_status",
+              "lookupValue": "not_called"
+            },
+            {
+              "lookupColumn": "recordID",
+              "lookupValue": "={{ $json.recordID }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        288,
+        224
+      ],
+      "id": "7874fde5-ca71-4346-a662-934f901dd868",
+      "name": "Checks lead status"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2fa4d77e-f0bb-46ad-90d1-c30689cc7eca",
+              "name": "assistantId",
+              "value": "<INSERT_OUTBOUND_ASSISTANT_ID>",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1152,
+        240
+      ],
+      "id": "eb394ed4-0c23-4591-b2f5-088ef7176dbd",
+      "name": "assistantId"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "67c06097-dc76-4a63-b36d",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        192,
+        960
+      ],
+      "id": "f23667a3-2d0e-4521-bb9e-65bcc1ed3860",
+      "name": "Webhook to Trigger Inbound Calls",
+      "webhookId": "20b657d8-476f-4e1a-8c91-d7ac879403b7"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1AxCQk9Gz7Y0GX72gLlcp4DhueKaKWMcFVN12NI3aXJI/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TEST_CONTACTS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AxCQk9Gz7Y0GX72gLlcp4DhueKaKWMcFVN12NI3aXJI/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "customerNumber",
+              "lookupValue": "={{ $json.body.message.call.customer.number.replace('+', '') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        368,
+        960
+      ],
+      "id": "b197a0e3-25ac-4f54-ae45-7e2660d1f839",
+      "name": "Check If Phone Number exists in Google Sheets",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2fa4d77e-f0bb-46ad-90d1-c30689cc7eca",
+              "name": "phone_number_id",
+              "value": "1ab1a8de-3d22-44fd-a1da-35be8ac9a271",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1472,
+        240
+      ],
+      "id": "85293bf8-b758-4838-80df-95ce39573bbb",
+      "name": "phone_number_id"
+    },
+    {
+      "parameters": {
+        "content": "## Step 7:\n### Update to Your Hubspot or Email or SMS service.\nFor this use case, we used the Call_Outcomes:\n- Voicemail \n- Not Interested\n- Do Not Call Again\n- Curious\n- Booking Link Requested\n- Other\n",
+        "height": 320,
+        "width": 420
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1168,
+        1712
+      ],
+      "typeVersion": 1,
+      "id": "334a32e7-8295-4d78-b0eb-224a69f370dd",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://new-prod.vocera.ai/observability/v1/observe/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-VOCERA-API-KEY",
+              "value": "={{$('VoceraDetails').item.json.Vocera_Api_Key}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        1520
+      ],
+      "id": "97f76f2e-86ad-4452-af97-e6c292898ef9",
+      "name": "Vocera Observability"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "67c06097-dc76-4a63-b36d",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        160,
+        1520
+      ],
+      "id": "0cfce140-3a8b-4d1c-967b-e77bf4b67c79",
+      "name": "Webhook - End Of Call Report",
+      "webhookId": "755fefae-0568-48bc-968d-43f344c608c6"
+    },
+    {
+      "parameters": {
+        "jsCode": "const messages = $input.item.json.body.message.messages.map(msg => ({ \n  role: msg.role, \n  message: msg.message,\n  time: msg.time,\n  secondsFromStart: msg.secondsFromStart\n}));\n\nreturn {\n  json: {\n    call_id: $input.item.json.body.message.call.id,\n    transcript_json: messages,\n    agent: $('VoceraDetails').item.json.Vocera_Agent_Id,\n    voice_recording_url: $input.item.json.body.message.stereoRecordingUrl,\n    call_ended_reason: $input.item.json.body.message.endedReason\n  }\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        1520
+      ],
+      "id": "a405d9e4-9e4c-4ff6-9143-4d1ebbd36801",
+      "name": "Reformat JSON for Vocera"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1AxCQk9Gz7Y0GX72gLlcp4DhueKaKWMcFVN12NI3aXJI/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 578673860,
+          "mode": "list",
+          "cachedResultName": "TEST_EOCR",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AxCQk9Gz7Y0GX72gLlcp4DhueKaKWMcFVN12NI3aXJI/edit#gid=578673860"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Summary": "={{ $('Webhook - End Of Call Report').item.json.body.message.summary }}",
+            " RecordingURL": "={{ $('Webhook - End Of Call Report').item.json.body.message.recordingUrl }}",
+            "EndedAt ": "={{ DateTime.fromISO( $('Webhook - End Of Call Report').item.json.body.message.endedAt).toFormat('yyyy-MM-dd HH:mm') }}",
+            "Transcript": "={{ $('Webhook - End Of Call Report').item.json.body.message.transcript }}",
+            "AssistantId": "={{ $('Webhook - End Of Call Report').item.json.body.message.assistant.id }}",
+            " CreatedAt": "={{ DateTime.fromISO( $('Webhook - End Of Call Report').item.json.body.message.startedAt).toFormat('yyyy-MM-dd HH:mm') }}",
+            "CallId": "={{ $('Reformat JSON for Vocera').item.json.call_id }}",
+            "ContactNumber ": "={{ $('Webhook - End Of Call Report').item.json.body.message.customer.number }}",
+            "ContactFirstName ": "={{ $('Webhook - End Of Call Report').item.json.body.message.assistant.variableValues.first_name }}",
+            "ContactEmail ": "={{ $('Webhook - End Of Call Report').item.json.body.message.assistant.variableValues.email }}",
+            "ContactOwner": "={{ $('Webhook - End Of Call Report').item.json.body.message.assistant.variableValues.contact_owner }}",
+            "ContactMonth": "={{ $('Webhook - End Of Call Report').item.json.body.message.assistant.variableValues.month }}",
+            "ContactLastName ": "={{ $('Webhook - End Of Call Report').item.json.body.message.assistant.variableValues.last_name }}",
+            "recordID": "={{ $('Webhook - End Of Call Report').item.json.body.message.assistant.variableValues.recordId }}",
+            "EndedReason": "={{ $('Webhook - End Of Call Report').item.json.body.message.endedReason }}",
+            "Do Not Call Again": "={{ $('Webhook - End Of Call Report').item.json.body.message.analysis.structuredData['Do Not Call Again'] }}",
+            "Reached_voicemail": "={{ $('Webhook - End Of Call Report').item.json.body.message.analysis.structuredData.Reached_voicemail }}",
+            "Call_Outcome": "={{ $('Webhook - End Of Call Report').item.json.body.message.analysis.structuredData.Call_Outcome }}",
+            "Booking_link_requested": "={{ $('Webhook - End Of Call Report').item.json.body.message.analysis.structuredData.Booking_link_requested }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "CallId",
+              "displayName": "CallId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AssistantId",
+              "displayName": "AssistantId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recordID",
+              "displayName": "recordID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ContactFirstName ",
+              "displayName": "ContactFirstName ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ContactLastName ",
+              "displayName": "ContactLastName ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ContactNumber ",
+              "displayName": "ContactNumber ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ContactEmail ",
+              "displayName": "ContactEmail ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ContactOwner",
+              "displayName": "ContactOwner",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ContactMonth",
+              "displayName": "ContactMonth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " CreatedAt",
+              "displayName": " CreatedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EndedAt ",
+              "displayName": "EndedAt ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EndedReason",
+              "displayName": "EndedReason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Transcript",
+              "displayName": "Transcript",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " RecordingURL",
+              "displayName": " RecordingURL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Do Not Call Again",
+              "displayName": "Do Not Call Again",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Reached_voicemail",
+              "displayName": "Reached_voicemail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Booking_link_requested",
+              "displayName": "Booking_link_requested",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Call_Outcome",
+              "displayName": "Call_Outcome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Amended?",
+              "displayName": "Amended?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Paige Notes",
+              "displayName": "Paige Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Call back? ",
+              "displayName": "Call back? ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Call Duration (minutes)",
+              "displayName": "Call Duration (minutes)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1040,
+        1520
+      ],
+      "id": "b2260942-aa79-4f3c-8076-2f34ffc19b5c",
+      "name": "GSheet - EOCR"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "email": "={{ $('Webhook - End Of Call Report').item.json.body.message.assistant.variableValues.email }}",
+        "additionalFields": {
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "amplify_email_option",
+                "value": "={{ $('Webhook - End Of Call Report').item.json.body.message.analysis.structuredData.Call_Outcome }}"
+              }
+            ]
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [
+        1232,
+        1520
+      ],
+      "id": "54cbec3b-1268-4276-9656-9177fd7adb52",
+      "name": "HubSpot - Send Follow-up Email"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2fa4d77e-f0bb-46ad-90d1-c30689cc7eca",
+              "name": "assistantId",
+              "value": "<INSERT_INBOUND_ASSISTANT_ID>",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        544,
+        960
+      ],
+      "id": "d10321ce-a333-4666-bde1-08cc9d2aab4a",
+      "name": "Set Inbound Assistant"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "341b36ed-9009-4fa0-b960-5ddd8c8e7fe3",
+              "name": "customerNumber",
+              "value": "<ADD_YOUR_OWN_PHONE_NUMBER>",
+              "type": "string"
+            },
+            {
+              "id": "6fc23c63-fb70-444f-8ccb-ff7cea45be04",
+              "name": "firstName",
+              "value": "Alejo",
+              "type": "string"
+            },
+            {
+              "id": "7704a767-80ec-4427-ac57-8f0205764b6a",
+              "name": "lastName",
+              "value": "Pijuan",
+              "type": "string"
+            },
+            {
+              "id": "733b880d-41c5-4619-9b66-18a5053257a1",
+              "name": "contactOwner ",
+              "value": "John Michael",
+              "type": "string"
+            },
+            {
+              "id": "7c5726bb-7b0f-4f79-827c-b874be28e4df",
+              "name": "month",
+              "value": "December",
+              "type": "string"
+            },
+            {
+              "id": "b68fe0f5-bdc9-4529-8641-0b7d7b8fb17a",
+              "name": "Role",
+              "value": "Chief of AI",
+              "type": "string"
+            },
+            {
+              "id": "9ac64670-7d1f-4a4a-b1cd-9c0e7db53a27",
+              "name": "recordID",
+              "value": "12345678901",
+              "type": "string"
+            },
+            {
+              "id": "d41b72b7-91b6-4ccd-9791-86b3ea4159e3",
+              "name": "email",
+              "value": "kevin@amplifyvoice.ai",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        928,
+        1088
+      ],
+      "id": "090a6dd4-3306-48e9-9555-71d731349c0c",
+      "name": "Variables for Testing"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"assistantId\": \"{{$('Set Inbound Assistant').item.json.assistantId}}\",\n  \"assistantOverrides\": {\n    \"firstMessageMode\": \"assistant-speaks-first\",\n    \"transcriber\": {\n      \"provider\": \"deepgram\",\n      \"model\": \"nova-3-general\",\n      \"keyterm\": [\n        \"{{ $json.firstName }}\"\n      ]\n    },\n    \"startSpeakingPlan\": {\n      \"customEndpointingRules\": [\n        {\n          \"type\": \"customer\",\n          \"regex\": \"hello\",\n          \"timeoutSeconds\": 0,\n          \"regexOptions\": [\n            {\n              \"enabled\": true,\n              \"type\": \"ignore-case\"\n            },\n            {\n              \"enabled\": true,\n              \"type\": \"multi-line\"\n            }\n          ]\n        }\n      ]\n    },\n    \"voicemailDetection\": {\n      \"provider\": \"twilio\",\n      \"enabled\": true\n    },\n\n    \"variableValues\": {\n      \"first_name\": \"{{ $json.firstName }}\",\n      \"last_name\":\"{{ $json.lastName }}\",\n      \"contact_owner\": \"{{ $json['contactOwner '] }}\",\n\"month\": \"{{ $json.month }}\",\n\"email\": \"\",\n\"customer.number\": \"{{ $json.customerNumber }}\",\n\"recordId\": \"{{ $json.recordID }}\",\n\"role\":\"{{ $json.Role }}\"\n    },\n    \"model\": {\n      \"provider\": \"openai\",\n      \"model\": \"gpt-4o\",\n      \"semanticCachingEnabled\": true\n    },\n    \"endCallPhrases\": [\n      \"It's been a pleasure talking with you!\",\n      \"It's been a pleasure talking with you\",\n      \"It's been a pleasure talking with you,\",\n      \"It's been a pleasure talking with you, {{ $json.firstName }}\",\n      \"It's been a pleasure talking with you.\",\n      \"pleasure talking with you\"\n    ],\n    \"modelOutputInMessagesEnabled\": true,\n    \"voice\": {\n        \"provider\": \"11labs\",\n        \"model\": \"eleven_turbo_v2_5\",\n        \"voiceId\": \"OYTbf65OHHFELVut7v2H\",\n        \"chunkPlan\": {\n        \"enabled\": true,\n        \"formatPlan\": {\n          \"enabled\": true,\n          \"numberToDigitsCutoff\": 100000,\n          \"replacements\": [\n            {\n              \"type\": \"regex\",\n              \"regex\": \"(T|t)rigger(?:ing)?\",\n              \"value\": \" \"\n            },\n            {\n              \"type\": \"regex\",\n              \"regex\": \"function\",\n              \"value\": \" \",\n              \"options\": [\n                {\n                  \"enabled\": true,\n                  \"type\": \"ignore-case\"\n                },\n                {\n                  \"enabled\": true,\n                  \"type\": \"whole-word\"\n                }\n              ]\n            },\n            {\n              \"type\": \"regex\",\n              \"regex\": \"tool\",\n              \"value\": \" \",\n              \"options\": [\n                {\n                  \"enabled\": true,\n                  \"type\": \"ignore-case\"\n                },\n                {\n                  \"enabled\": true,\n                  \"type\": \"whole-word\"\n                }\n              ]\n            },\n            {\n              \"type\": \"regex\",\n              \"regex\": \"(E|e)nd\\\\s?(C|c)all\",\n              \"value\": \" \"\n            },\n            {\n              \"type\": \"exact\",\n              \"key\": \"—\",\n              \"value\": \" - \"\n            }\n]\n        }}\n}\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1152,
+        1088
+      ],
+      "id": "79109afa-3b4a-4560-8166-1c5d95d2a44f",
+      "name": "Answer Inbound with Pre-defined Vars"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"assistantId\": \"{{ $('Set Inbound Assistant').item.json.assistantId}}\",\n  \"assistantOverrides\": {\n    \"firstMessageMode\": \"assistant-speaks-first\",\n    \"transcriber\": {\n      \"provider\": \"deepgram\",\n      \"model\": \"nova-3-general\",\n      \"keyterm\": [\n        \"{{ $('Check If Phone Number exists in Google Sheets').item.json.firstName }}\"\n      ]\n    },\n\n    \"startSpeakingPlan\": {\n      \"customEndpointingRules\": [\n        {\n          \"type\": \"customer\",\n          \"regex\": \"hello\",\n          \"timeoutSeconds\": 0,\n          \"regexOptions\": [\n            {\n              \"enabled\": true,\n              \"type\": \"ignore-case\"\n            }\n          ]\n        }\n      ]\n    },\n    \"voicemailDetection\": {\n      \"provider\": \"twilio\",\n      \"enabled\": true\n    },\n\n    \"variableValues\": {\n      \"first_name\": \"{{ $json.firstName }}\",\n      \"last_name\":\"{{ $json.lastName }}\",\n      \"contact_owner\": \"{{ $json.contactOwner }}\",\n\"month\": \"{{ $json.month }}\",\n\"email\": \"{{ $json.email }}\",\n\"customer.number\": \"{{ $json.customerNumber }}\",\n\"recordId\": \"{{ $json.recordID }}\",\n\"role\":\"{{ $json.Role }}\"\n    },\n    \"model\": {\n      \"provider\": \"openai\",\n      \"model\": \"gpt-4o\",\n      \"semanticCachingEnabled\": true\n    },\n    \"endCallPhrases\": [\n      \"It's been a pleasure talking with you!\",\n      \"It's been a pleasure talking with you\",\n      \"It's been a pleasure talking with you,\",\n      \"It's been a pleasure talking with you, {{ $json.firstName }}\",\n      \"It's been a pleasure talking with you.\",\n      \"pleasure talking with you\"\n    ],\n    \"modelOutputInMessagesEnabled\": true,\n    \"voice\": {\n        \"provider\": \"11labs\",\n        \"model\": \"eleven_turbo_v2_5\",\n        \"voiceId\": \"OYTbf65OHHFELVut7v2H\",\n        \"chunkPlan\": {\n        \"enabled\": true,\n        \"formatPlan\": {\n          \"enabled\": true,\n          \"numberToDigitsCutoff\": 100000,\n          \"replacements\": [\n            {\n              \"type\": \"regex\",\n              \"regex\": \"(T|t)rigger(?:ing)?\",\n              \"value\": \" \"\n            },\n            {\n              \"type\": \"regex\",\n              \"regex\": \"function\",\n              \"value\": \" \",\n              \"options\": [\n                {\n                  \"enabled\": true,\n                  \"type\": \"ignore-case\"\n                },\n                {\n                  \"enabled\": true,\n                  \"type\": \"whole-word\"\n                }\n              ]\n            },\n            {\n              \"type\": \"regex\",\n              \"regex\": \"tool\",\n              \"value\": \" \",\n              \"options\": [\n                {\n                  \"enabled\": true,\n                  \"type\": \"ignore-case\"\n                },\n                {\n                  \"enabled\": true,\n                  \"type\": \"whole-word\"\n                }\n              ]\n            },\n            {\n              \"type\": \"regex\",\n              \"regex\": \"(E|e)nd\\\\s?(C|c)all\",\n              \"value\": \" \"\n            },\n            {\n              \"type\": \"exact\",\n              \"key\": \"—\",\n              \"value\": \" - \"\n            }\n]\n        }}\n}\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        944,
+        864
+      ],
+      "id": "c3f92646-9ca7-4403-943f-6ca62530b39e",
+      "name": "Answer Inbound with Dynamic Vars"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "\nconst call_json = {\n  \"assistantId\": $('assistantId').item.json.assistantId,\n  \"customer\": {\n    \"number\": \"+\".concat($('Checks lead status').item.json.customerNumber)\n  },\n  \"phoneNumberId\": $('phone_number_id').item.json.phone_number_id,\n  \"assistantOverrides\": {\n    \"firstMessageMode\": \"assistant-speaks-first\",\n    \"transcriber\": {\n      \"provider\": \"deepgram\",\n      \"model\": \"nova-3-general\",\n      \"keyterm\": [\n        $('Checks lead status').item.json.firstName \n      ]\n    },\n    \"startSpeakingPlan\": {\n      \"customEndpointingRules\": [\n        {\n          \"type\": \"customer\",\n          \"regex\": \"hello\",\n          \"timeoutSeconds\": 0,\n          \"regexOptions\": [\n            {\n              \"enabled\": true,\n              \"type\": \"ignore-case\"\n            }\n          ]\n        }\n      ]\n    },\n\n    \"variableValues\": {\n      \"first_name\": $('Checks lead status').item.json.firstName,\n      \"last_name\":$('Checks lead status').item.json.lastName,\n      \"contact_owner\": $('Checks lead status').item.json.contactOwner,\n      \"month\": $('Checks lead status').item.json.month,\n      \"email\": $('Checks lead status').item.json.email,\n      \"customer.number\": $('Checks lead status').item.json.customerNumber,\n      \"recordId\": $('Filter').item.json.recordID,\n      \"role\": $('Checks lead status').item.json.Role,\n      \"row_number\": $('Google Sheets Trigger').item.json.row_number\n    },\n    \"model\": {\n      \"provider\": \"openai\",\n      \"model\": \"gpt-4o\",\n      \"semanticCachingEnabled\": true\n    },\n    \"endCallPhrases\": [\n      \"It's been a pleasure talking with you!\",\n      \"It's been a pleasure talking with you\",\n      \"It's been a pleasure talking with you,\",\n      \"It's been a pleasure talking with you, \".concat($('Checks lead status').item.json.firstName),\n      \"It's been a pleasure talking with you.\",\n      \"pleasure talking with you\"\n    ],\n    \"modelOutputInMessagesEnabled\": true,\n    \"voice\": {\n        \"provider\": \"11labs\",\n        \"model\": \"eleven_flash_v2_5\",\n        \"voiceId\": \"OYTbf65OHHFELVut7v2H\",\n        \"chunkPlan\": {\n        \"enabled\": true,\n        \"formatPlan\": {\n          \"enabled\": true,\n          \"numberToDigitsCutoff\": 100000,\n          \"replacements\": [\n            {\n              \"type\": \"regex\",\n              \"regex\": \"(T|t)rigger(?:ing)?\",\n              \"value\": \" \"\n            },\n            {\n              \"type\": \"regex\",\n              \"regex\": \"function\",\n              \"value\": \" \",\n              \"options\": [\n                {\n                  \"enabled\": true,\n                  \"type\": \"ignore-case\"\n                },\n                {\n                  \"enabled\": true,\n                  \"type\": \"whole-word\"\n                }\n              ]\n            },\n            {\n              \"type\": \"regex\",\n              \"regex\": \"tool\",\n              \"value\": \" \",\n              \"options\": [\n                {\n                  \"enabled\": true,\n                  \"type\": \"ignore-case\"\n                },\n                {\n                  \"enabled\": true,\n                  \"type\": \"whole-word\"\n                }\n              ]\n            },\n            {\n              \"type\": \"regex\",\n              \"regex\": \"(E|e)nd\\\\s?(C|c)all\",\n              \"value\": \" \"\n            },\n            {\n              \"type\": \"exact\",\n              \"key\": \"—\",\n              \"value\": \" - \"\n            }\n]\n        }}\n}\n  }\n};\n\nreturn { call_json };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1664,
+        240
+      ],
+      "id": "0274b59a-d2b1-4dab-bd9f-7eb759077c2c",
+      "name": "Assistant Overrides"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.vapi.ai/call",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('key').item.json.api_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.call_json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1904,
+        240
+      ],
+      "id": "5581aa7b-df3e-4e57-8681-59929109e263",
+      "name": "Make Call"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bfcc8e1a-ccd9-4f79-aa37-210f4a48756d",
+              "name": "api_key",
+              "value": "<INSERT_API_KEY>",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1312,
+        240
+      ],
+      "id": "3c2d973e-a0f4-49de-aa61-e8eb64c61ae3",
+      "name": "key"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2304,
+        240
+      ],
+      "id": "3a00f7a2-ff1e-4682-9e2c-9caf6eec44bd",
+      "name": "Wait",
+      "webhookId": "de82e854-6aaa-4f5f-a8ec-07fca643d09b",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        848,
+        224
+      ],
+      "id": "10f8f053-dfc1-4452-b455-82a8b955298c",
+      "name": "Loop Over Items",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map((item) => item.json);\nconst uniqueItems = items.reduce((acc, current) => {\n  const x = acc.find((item) => item.customerNumber === current.customerNumber);\n  if (!x) {\n    return acc.concat([current]);\n  } else {\n    return acc;\n  }\n}, []);\nreturn uniqueItems;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        224
+      ],
+      "id": "29f4a987-8996-4423-bc1c-1e6146159a1c",
+      "name": "Deduplicate Contacts (Based on Phone Number)"
+    },
+    {
+      "parameters": {
+        "content": "## Step 1:\n### Change links to ALL Google Sheets (5 in total) \n*(or change module to your CRM)*"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        448
+      ],
+      "typeVersion": 1,
+      "id": "59fc7ef0-6276-41d5-b478-f22c37505bc7",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Step 2:\n### Change AssistantId, API_key, PhoneNumberID"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1120,
+        448
+      ],
+      "typeVersion": 1,
+      "id": "8c27002a-1357-4379-a968-d821a061b81a",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Step 3:\n### Change VariableValues under AssistantOverrides to your own (or use template GSheet attached)"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1600,
+        448
+      ],
+      "typeVersion": 1,
+      "id": "aed1afcd-79fb-4948-9978-7d9b1080195f",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Step 4:\n### Change Webhook Path \n(Substitute with new Webhook trigger, or change some of the letters to make your own Path)"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        48,
+        1120
+      ],
+      "typeVersion": 1,
+      "id": "dbcf9066-c1fa-466b-93b7-604724530018",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "## WANT THIS FOR RETELL?\n\n### You'll update your agent instead of using AssistantOverrides, which you can do here:\nhttps://docs.retellai.com/api-references/update-agent ",
+        "height": 200,
+        "width": 320
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2544,
+        224
+      ],
+      "typeVersion": 1,
+      "id": "dccacaf6-7370-4ce8-8621-f8ea7cee9af9",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Step 5:\n### Change Inbound AssistantId\n(or use same assistant and change the first message in AssistantOverrides)\n"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        512,
+        1152
+      ],
+      "typeVersion": 1,
+      "id": "220d78a3-4bf8-4d47-82c5-fd5a6df33ea6",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a3063799-df4e-4a58-9706-e06def201e08",
+              "leftValue": "={{ $json.customerNumber }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        960
+      ],
+      "id": "d2407242-29e0-4920-9000-ec808161a47a",
+      "name": "Bottom Path is for Testing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cd87bb41-d8ff-4473-acf6-f592ed6ad682",
+              "name": "Vocera_Agent_Id",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "6b2088a1-f956-4aff-acd3-dc713fe3113c",
+              "name": "Vocera_Api_Key",
+              "value": "<INSERT_YOUR_VOCERA_API_KEY>",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        432,
+        1520
+      ],
+      "id": "ad2a13c6-d69e-4838-af34-a60f17b90cff",
+      "name": "VoceraDetails"
+    },
+    {
+      "parameters": {
+        "content": "## Step 6:\n### Add Your Vocera Details (For Observability + Prompt Improvements)"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        1680
+      ],
+      "typeVersion": 1,
+      "id": "4d8a00f9-52b3-401b-a899-91774088a250",
+      "name": "Sticky Note6"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Update lead's status": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate Contacts (Based on Phone Number)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Checks lead status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Checks lead status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checks lead status": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "assistantId": {
+      "main": [
+        [
+          {
+            "node": "key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook to Trigger Inbound Calls": {
+      "main": [
+        [
+          {
+            "node": "Check If Phone Number exists in Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check If Phone Number exists in Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Set Inbound Assistant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "phone_number_id": {
+      "main": [
+        [
+          {
+            "node": "Assistant Overrides",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vocera Observability": {
+      "main": [
+        [
+          {
+            "node": "GSheet - EOCR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook - End Of Call Report": {
+      "main": [
+        [
+          {
+            "node": "VoceraDetails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reformat JSON for Vocera": {
+      "main": [
+        [
+          {
+            "node": "Vocera Observability",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GSheet - EOCR": {
+      "main": [
+        [
+          {
+            "node": "HubSpot - Send Follow-up Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Inbound Assistant": {
+      "main": [
+        [
+          {
+            "node": "Bottom Path is for Testing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Variables for Testing": {
+      "main": [
+        [
+          {
+            "node": "Answer Inbound with Pre-defined Vars",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assistant Overrides": {
+      "main": [
+        [
+          {
+            "node": "Make Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make Call": {
+      "main": [
+        [
+          {
+            "node": "Update lead's status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "key": {
+      "main": [
+        [
+          {
+            "node": "phone_number_id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "assistantId",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate Contacts (Based on Phone Number)": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bottom Path is for Testing": {
+      "main": [
+        [
+          {
+            "node": "Answer Inbound with Dynamic Vars",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Variables for Testing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VoceraDetails": {
+      "main": [
+        [
+          {
+            "node": "Reformat JSON for Vocera",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9a1d61b8-0cf1-4d4a-bca8-9b8867f81f76",
+  "meta": {
+    "instanceId": "533c3e159d2cd2ec7dad8feb2fafa556e62282e9b4dd4e07a24d1dbbf7c50214"
+  },
+  "id": "LcEbG4KW1pzBiDFl",
+  "tags": [
+    {
+      "createdAt": "2025-05-19T08:06:31.251Z",
+      "updatedAt": "2025-05-19T08:06:31.251Z",
+      "id": "TwdrewrNDyXKhIHB",
+      "name": "TEMPLATE"
+    }
+  ]
+}

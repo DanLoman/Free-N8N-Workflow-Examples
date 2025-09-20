@@ -1,0 +1,208 @@
+{
+  "name": "Amplify Speed-Lead",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "AMPLIFY LENDING - LEAD FORM",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "First Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Last Name"
+            },
+            {
+              "fieldLabel": "Email"
+            },
+            {
+              "fieldLabel": "Phone Number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Purchase Price/Property Value",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Less than $200,000"
+                  },
+                  {
+                    "option": "$200,000 - $400,000"
+                  },
+                  {
+                    "option": "$400,000 - $600,000"
+                  },
+                  {
+                    "option": "More than $600,000"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Buy Within",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Soon"
+                  },
+                  {
+                    "option": "Within 90 days"
+                  },
+                  {
+                    "option": "Within 6 months"
+                  },
+                  {
+                    "option": "More than 6 months"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Loan Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Purchase"
+                  },
+                  {
+                    "option": "Refinance"
+                  },
+                  {
+                    "option": "Debt Consolidation"
+                  },
+                  {
+                    "option": "Home Equity"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "86c4d44a-e742-4308-9202-13ed72843aa0",
+      "name": "On form submission",
+      "webhookId": "a9924bd1-8f70-4871-a33e-afd6f6a2693e"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3d0b09b0-55dd-4224-9212-ad538e9c6547",
+              "name": "Agent_Id",
+              "value": "agent_020c9b7b835c535b493bf4dba7",
+              "type": "string"
+            },
+            {
+              "id": "41e18d04-3f50-4c9f-844a-d9c3f05f26a6",
+              "name": "Agent_phone_number",
+              "value": "+13213614130",
+              "type": "string"
+            },
+            {
+              "id": "cf498f80-780c-4a91-8ca5-4e49a9ae788d",
+              "name": "Phone_to_call",
+              "value": "={{ $json['Phone Number'].startsWith(\"+1\") ?  $json['Phone Number'] : \"+1\" +  $json['Phone Number']}}",
+              "type": "string"
+            },
+            {
+              "id": "05bfafc9-2d6c-4583-aea1-c443754537b2",
+              "name": "company_name",
+              "value": "[YOUR COMPANY NAME]",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8beabc14-ce57-43ad-ae9e-02a30fa8a3fd",
+      "name": "Set Agent ID"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.retellai.com/v2/create-phone-call",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer key_e2226b88dff497ec4009c44cba65"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"from_number\": \"{{ $json.Agent_phone_number }}\",\n  \"to_number\": \"{{ $json.Phone_to_call }}\",\n  \"override_agent_id\": \"{{ $json.Agent_Id }}\",\n\"retell_llm_dynamic_variables\": {\n      \"firstName\": \"{{ $('On form submission').item.json['First Name'] }}\",\n      \"phoneNumber\":\"{{ $json.Phone }}\",\n      \"email\":\"{{ $('On form submission').item.json.Email }}\",\n      \"purchase_price\": \"{{ $('On form submission').item.json['Purchase Price/Property Value'] }}\",\n      \"buy_within\": \"{{ $('On form submission').item.json['Buy Within'] }}\",\n      \"loan_type\": \"{{ $('On form submission').item.json['Loan Type'] }}\",\n      \"company_name\": \"{{ $json.company_name }}\"\n  \n    }\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "6d7b56e2-ba05-4b19-be5f-1c137fc80c63",
+      "name": "Call Prospect"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Set Agent ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Agent ID": {
+      "main": [
+        [
+          {
+            "node": "Call Prospect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "26de33fd-000b-436f-b68e-f0091eb555ff",
+  "meta": {
+    "instanceId": "533c3e159d2cd2ec7dad8feb2fafa556e62282e9b4dd4e07a24d1dbbf7c50214"
+  },
+  "id": "7h9AYGHLmtyjSLAC",
+  "tags": []
+}
